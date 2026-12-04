@@ -1,13 +1,40 @@
 import base64
 import html
+import io
 import json
 import os
 import urllib.request
 from datetime import datetime, timezone
 
+try:
+    from PIL import Image, ImageOps
+except ImportError:
+    Image = None
+    ImageOps = None
+
 USERNAME = os.environ.get("GITHUB_USERNAME", "alessio-nizzi02")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 ASSETS_DIR = "assets"
+
+ASCII_RAMP = " .:-=+*#%@"
+
+FALLBACK_ASCII = [
+    "     #####   #####   #####    ",
+    "     #####   #####   #####    ",
+    "     #####   #####   #####    ",
+    "     #########   #########    ",
+    "     #########   #########    ",
+    "     #####################    ",
+    "     #####################    ",
+    "     #####################    ",
+    "         #############        ",
+    "            #######           ",
+    "            #######           ",
+    "            #######           ",
+    "       #####       #####      ",
+    "       #####       #####      ",
+    "       #####       #####      ",
+]
 
 GRAPHQL_QUERY = """
 query($login: String!) {
@@ -88,7 +115,7 @@ def fetch_github_data() -> dict:
     return result["data"]["user"]
 
 
-def fetch_avatar_base64(avatar_url: str) -> str:
+def fetch_avatar_bytes(avatar_url: str) -> tuple[bytes, str]:
     req = urllib.request.Request(
         avatar_url,
         headers={"User-Agent": "profile-svg-updater"},
@@ -96,8 +123,38 @@ def fetch_avatar_base64(avatar_url: str) -> str:
     with urllib.request.urlopen(req, timeout=20) as resp:
         raw_type = resp.headers.get("Content-Type", "image/png").split(";")[0].strip()
         content_type = raw_type if raw_type.startswith("image/") else "image/png"
-        encoded = base64.b64encode(resp.read()).decode("ascii")
+        return resp.read(), content_type
+
+
+def bytes_to_data_uri(avatar_bytes: bytes, content_type: str) -> str:
+    encoded = base64.b64encode(avatar_bytes).decode("ascii")
     return f"data:{content_type};base64,{encoded}"
+
+
+def avatar_to_ascii(avatar_bytes: bytes, cols: int = 30, rows: int = 18) -> list[str]:
+    if Image is None:
+        return FALLBACK_ASCII
+
+    img = Image.open(io.BytesIO(avatar_bytes))
+    if img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info):
+        rgba = img.convert("RGBA")
+        bg = Image.new("RGBA", rgba.size, (4, 8, 5, 255))
+        img = Image.alpha_composite(bg, rgba).convert("L")
+    else:
+        img = img.convert("L")
+
+    img = ImageOps.autocontrast(img, cutoff=2)
+    resampling = getattr(Image, "Resampling", Image).LANCZOS
+    img = img.resize((cols, rows), resampling)
+
+    ramp_len = len(ASCII_RAMP) - 1
+    pixels = list(img.getdata())
+    lines = []
+    for r in range(rows):
+        row_pixels = pixels[r * cols : (r + 1) * cols]
+        line = "".join(ASCII_RAMP[round((px / 255) * ramp_len)] for px in row_pixels)
+        lines.append(line)
+    return lines
 
 
 def format_relative_date(iso_str: str) -> str:
@@ -155,17 +212,14 @@ def generate_header_svg(avatar_data_uri: str, bio: str) -> str:
     .radar {{ transform-origin: 685px 102px; animation: pulseRadar 4s ease-in-out infinite; }}
   </style>
 
-  <!-- Card principale -->
   <rect x="4" y="4" width="832" height="197" rx="16" fill="url(#bgGlow)" stroke="url(#borderGlow)" stroke-width="1.5" />
 
-  <!-- Radar decorativo a destra -->
   <g class="radar">
     <circle cx="685" cy="102" r="54" fill="none" stroke="#1b4721" stroke-width="1" />
     <circle cx="685" cy="102" r="30" fill="none" stroke="#1b4721" stroke-width="1" stroke-dasharray="3 3" />
     <circle cx="685" cy="102" r="3" fill="#4ade80" filter="url(#neon)" />
   </g>
 
-  <!-- Avatar GitHub -->
   <circle cx="102" cy="90" r="45" fill="none" stroke="#4ade80" stroke-width="2" filter="url(#neon)" />
   <g clip-path="url(#avatarClip)">
     <circle cx="102" cy="90" r="42" fill="#0b1f0e" />
@@ -179,12 +233,10 @@ def generate_header_svg(avatar_data_uri: str, bio: str) -> str:
     />
   </g>
 
-  <!-- Testi profilo -->
   <text x="168" y="66" class="mono" font-size="13" fill="#689f73">@{html.escape(USERNAME)}</text>
   <text x="168" y="104" class="sans" font-size="35" font-weight="800" fill="#4ade80" filter="url(#neon)">{html.escape(USERNAME)}</text>
   <text x="168" y="130" class="mono" font-size="13" fill="#86b890">{safe_bio}</text>
 
-  <!-- Pill Badge -->
   <g class="mono" font-size="11.5" fill="#7ec98e" text-anchor="middle">
     <rect x="58" y="152" width="108" height="26" rx="13" fill="#0b1f0e" stroke="#225729" stroke-width="1" />
     <text x="112" y="169">Open Source</text>
@@ -199,7 +251,17 @@ def generate_header_svg(avatar_data_uri: str, bio: str) -> str:
 """
 
 
-def generate_terminal_svg(stats: dict) -> str:
+def generate_terminal_svg(stats: dict, ascii_lines: list[str]) -> str:
+    cols = len(ascii_lines[0]) if ascii_lines else 30
+    rows = len(ascii_lines)
+    start_y = 96.0
+    step_y = 230.0 / max(1, rows - 1)
+
+    ascii_svg = "\n    ".join(
+        f'<text x="179" y="{start_y + idx * step_y:.1f}">{html.escape(line)}</text>'
+        for idx, line in enumerate(ascii_lines)
+    )
+
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 385" width="100%">
   <defs>
     <radialGradient id="termBg" cx="50%" cy="50%" r="70%">
@@ -246,24 +308,14 @@ def generate_terminal_svg(stats: dict) -> str:
 
   <rect x="18" y="50" width="322" height="317" rx="10" fill="#040805" stroke="#163b1b" stroke-width="1" />
   <text x="32" y="70" class="mono" font-size="10" fill="#4b7a54" letter-spacing="1">AVATAR.MAP</text>
+  <text x="326" y="70" class="mono" font-size="9.5" fill="#2e7d38" text-anchor="end">{cols}x{rows} // SYNC</text>
 
-  <g class="mono" font-size="12.5" font-weight="700" fill="#4ade80" text-anchor="middle" letter-spacing="1.5">
-    <text x="179" y="106">#####   #####   #####</text>
-    <text x="179" y="121">#####   #####   #####</text>
-    <text x="179" y="136">#####   #####   #####</text>
-    <text x="179" y="151">#########   #########</text>
-    <text x="179" y="166">#########   #########</text>
-    <text x="179" y="181">#####################</text>
-    <text x="179" y="196">#####################</text>
-    <text x="179" y="211">#####################</text>
-    <text x="179" y="226">    #############    </text>
-    <text x="179" y="241">       #######       </text>
-    <text x="179" y="256">       #######       </text>
-    <text x="179" y="271">       #######       </text>
-    <text x="179" y="294">  #####       #####  </text>
-    <text x="179" y="309">  #####       #####  </text>
-    <text x="179" y="324">  #####       #####  </text>
+  <g class="mono" font-size="10.5" font-weight="700" fill="#4ade80" text-anchor="middle" letter-spacing="1.2" xml:space="preserve">
+    {ascii_svg}
   </g>
+
+  <text x="32" y="354" class="mono" font-size="9.5" fill="#2e7d38">HEX: 0xAL02</text>
+  <text x="326" y="354" class="mono" font-size="9.5" fill="#4ade80" text-anchor="end">MATCH 99.8%</text>
 
   <rect x="352" y="50" width="470" height="317" rx="10" fill="#040805" stroke="#163b1b" stroke-width="1" />
   <text x="368" y="70" class="mono" font-size="10" fill="#4b7a54" letter-spacing="1">SYSTEM.INFO</text>
@@ -507,7 +559,9 @@ def main():
     os.makedirs(ASSETS_DIR, exist_ok=True)
     user = fetch_github_data()
 
-    avatar_data_uri = fetch_avatar_base64(user["avatarUrl"])
+    avatar_bytes, content_type = fetch_avatar_bytes(user["avatarUrl"])
+    avatar_data_uri = bytes_to_data_uri(avatar_bytes, content_type)
+    ascii_lines = avatar_to_ascii(avatar_bytes, cols=30, rows=18)
     bio = (user.get("bio") or "").strip() or "Building with code on GitHub."
 
     repos_data = user["repositories"]
@@ -531,7 +585,7 @@ def main():
 
     outputs = {
         "header.svg": generate_header_svg(avatar_data_uri, bio),
-        "terminal.svg": generate_terminal_svg(stats),
+        "terminal.svg": generate_terminal_svg(stats, ascii_lines),
         "projects.svg": generate_projects_svg(repo_nodes, repos_data["totalCount"]),
         "stack.svg": generate_stack_svg(repo_nodes),
         "activity.svg": generate_activity_svg(calendar),
