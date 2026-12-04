@@ -1,4 +1,5 @@
 import html
+import base64
 import json
 import os
 import urllib.request
@@ -11,6 +12,7 @@ ASSETS_DIR = "assets"
 GRAPHQL_QUERY = """
 query($login: String!) {
   user(login: $login) {
+    avatarUrl(size: 200) 
     followers {
       totalCount
     }
@@ -225,7 +227,12 @@ def generate_terminal_svg(stats: dict) -> str:
   </g>
 </svg>
 """
-
+def fetch_avatar_base64(avatar_url: str) -> str:
+    req = urllib.request.Request(avatar_url, headers={"User-Agent": "profile-svg-updater"})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        content_type = resp.headers.get("Content-Type", "image/png")
+        encoded = base64.b64encode(resp.read()).decode("ascii")
+    return f"data:{content_type};base64,{encoded}"
 
 def generate_projects_svg(repos: list, total_repos: int) -> str:
     non_profile = [r for r in repos if r["name"].lower() != USERNAME.lower()]
