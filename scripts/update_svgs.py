@@ -199,7 +199,33 @@ def generate_header_svg(avatar_data_uri: str, bio: str) -> str:
 """
 
 
+def build_matrix_columns() -> str:
+    columns = [
+        (44, "col-med", "d2", "101100101101"),
+        (68, "col-fast", "d4", "010011010110"),
+        (93, "col-slow", "d1", "110101100101"),
+        (117, "col-xslow", "d5", "001011011010"),
+        (142, "col-fast", "d3", "100110101100"),
+        (166, "col-med", "d6", "011001010011"),
+        (191, "col-xslow", "d2", "110010110101"),
+        (215, "col-fast", "d1", "010110011010"),
+        (240, "col-slow", "d5", "101001101101"),
+        (264, "col-med", "d4", "001101010110"),
+        (289, "col-fast", "d6", "110110100101"),
+        (313, "col-slow", "d3", "011010011010"),
+    ]
+
+    blocks = []
+    for cx, speed_cls, delay_cls, bits in columns:
+        tspans = "".join(f'<tspan x="{cx}" dy="18">{b}</tspan>' for b in bits[1:])
+        col_a = f'<text x="{cx}" y="95">{bits[0]}{tspans}</text>'
+        col_b = f'<text x="{cx}" y="-185">{bits[0]}{tspans}</text>'
+        blocks.append(f'    <g class="{speed_cls} {delay_cls}">\n      {col_a}\n      {col_b}\n    </g>')
+    return "\n".join(blocks)
+
+
 def generate_terminal_svg(stats: dict) -> str:
+    matrix_columns_svg = build_matrix_columns()
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 385" width="100%">
   <defs>
     <radialGradient id="termBg" cx="50%" cy="50%" r="70%">
@@ -210,6 +236,12 @@ def generate_terminal_svg(stats: dict) -> str:
       <stop offset="0%" stop-color="#4ade80" stop-opacity="0" />
       <stop offset="50%" stop-color="#6ee7b7" stop-opacity="0.28" />
       <stop offset="100%" stop-color="#4ade80" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="streakGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4ade80" stop-opacity="0.05" />
+      <stop offset="65%" stop-color="#4ade80" stop-opacity="0.55" />
+      <stop offset="92%" stop-color="#4ade80" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#dcfce7" stop-opacity="1" />
     </linearGradient>
     <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="2.5" result="blur" />
@@ -233,18 +265,22 @@ def generate_terminal_svg(stats: dict) -> str:
       0%, 100% {{ opacity: 1; }}
       50% {{ opacity: 0.3; }}
     }}
-    @keyframes rainSlow {{
-      0% {{ transform: translateY(-40px); }}
-      100% {{ transform: translateY(40px); }}
-    }}
-    @keyframes rainFast {{
-      0% {{ transform: translateY(-65px); }}
-      100% {{ transform: translateY(65px); }}
+    @keyframes matrixFall {{
+      0% {{ transform: translateY(0px); }}
+      100% {{ transform: translateY(280px); }}
     }}
     .scanline {{ animation: scan 4.5s ease-in-out infinite; }}
     .live-dot {{ animation: pulseDot 1.6s ease-in-out infinite; }}
-    .m-slow {{ animation: rainSlow 5s linear infinite alternate; }}
-    .m-fast {{ animation: rainFast 3.5s linear infinite alternate; }}
+    .col-fast {{ animation: matrixFall 3.0s linear infinite; }}
+    .col-med {{ animation: matrixFall 4.1s linear infinite; }}
+    .col-slow {{ animation: matrixFall 5.3s linear infinite; }}
+    .col-xslow {{ animation: matrixFall 6.5s linear infinite; }}
+    .d1 {{ animation-delay: -0.7s; }}
+    .d2 {{ animation-delay: -1.5s; }}
+    .d3 {{ animation-delay: -2.3s; }}
+    .d4 {{ animation-delay: -3.1s; }}
+    .d5 {{ animation-delay: -3.9s; }}
+    .d6 {{ animation-delay: -4.7s; }}
   </style>
 
   <rect x="4" y="4" width="832" height="377" rx="14" fill="url(#termBg)" stroke="#1e5225" stroke-width="1.5" />
@@ -257,42 +293,13 @@ def generate_terminal_svg(stats: dict) -> str:
   <text x="812" y="26" class="mono" font-size="11" fill="#4ade80" text-anchor="end">LIVE</text>
   <line x1="4" y1="38" x2="836" y2="38" stroke="#163b1b" stroke-width="1" />
 
-  <!-- Pannello sinistro: AVATAR.MAP (Pioggia Binary) -->
+  <!-- Pannello sinistro: AVATAR.MAP (Pioggia Matrix) -->
   <rect x="18" y="50" width="322" height="317" rx="10" fill="#040805" stroke="#163b1b" stroke-width="1" />
   <text x="32" y="70" class="mono" font-size="10" fill="#4b7a54" letter-spacing="1">AVATAR.MAP</text>
   <text x="326" y="70" class="mono" font-size="9.5" fill="#4ade80" text-anchor="end">STREAM // 01</text>
 
-  <g clip-path="url(#matrixClip)" class="mono" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing="3" xml:space="preserve">
-    <!-- Sfondo binario scuro -->
-    <g fill="#163b1b" class="m-slow">
-      <text x="179" y="102">0 1 1 0 1 0 0 1 1 0 1 0 1 1 0</text>
-      <text x="179" y="122">1 0 0 1 0 1 1 0 0 1 0 1 0 0 1</text>
-      <text x="179" y="142">0 1 0 1 1 0 1 0 1 1 0 0 1 1 0</text>
-      <text x="179" y="162">1 1 0 0 1 0 0 1 0 1 1 0 1 0 1</text>
-      <text x="179" y="182">0 0 1 1 0 1 1 0 1 0 0 1 0 1 0</text>
-      <text x="179" y="202">1 0 1 0 1 1 0 1 0 0 1 1 0 1 1</text>
-      <text x="179" y="222">0 1 1 0 0 1 0 1 1 1 0 0 1 0 0</text>
-      <text x="179" y="242">1 0 0 1 1 0 1 0 0 1 1 0 1 1 0</text>
-      <text x="179" y="262">0 1 0 1 0 1 1 0 1 0 0 1 0 0 1</text>
-      <text x="179" y="282">1 1 0 0 1 0 0 1 1 0 1 0 1 1 0</text>
-      <text x="179" y="302">0 0 1 1 0 1 1 0 0 1 0 1 1 0 1</text>
-      <text x="179" y="322">1 0 1 0 1 0 0 1 1 0 1 1 0 0 1</text>
-    </g>
-
-    <!-- Flussi attivi luminosi -->
-    <g fill="#4ade80" class="m-fast">
-      <text x="179" y="112">  1     0       1     0      </text>
-      <text x="179" y="132">  0     1       0     1   1  </text>
-      <text x="179" y="152">  1     1   0   1     0   0  </text>
-      <text x="179" y="172">      0   1   1     1   1  </text>
-      <text x="179" y="192" fill="#86efac">      1   0   0         0  </text>
-      <text x="179" y="212">  0       1       1   0      </text>
-      <text x="179" y="232">  1   1   0       0   1      </text>
-      <text x="179" y="252" fill="#86efac">  0   0           1   1   1  </text>
-      <text x="179" y="272">      1   0   1       0   0  </text>
-      <text x="179" y="292">      0   1   0   1       1  </text>
-      <text x="179" y="312" fill="#86efac">  1       0   1   0          </text>
-    </g>
+  <g clip-path="url(#matrixClip)" class="mono" font-size="13" font-weight="700" fill="url(#streakGrad)" text-anchor="middle">
+{matrix_columns_svg}
   </g>
 
   <text x="32" y="354" class="mono" font-size="9.5" fill="#2e7d38">0xFF // BIN</text>
