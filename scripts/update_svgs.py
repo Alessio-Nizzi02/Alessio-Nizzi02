@@ -484,4 +484,65 @@ def generate_activity_svg(calendar: dict) -> str:
   <rect x="18" y="18" width="804" height="179" rx="12" fill="#050c06" fill-opacity="0.65" stroke="#163b1b" stroke-width="1" />
 
   <text x="38" y="54" class="sans" font-size="24" font-weight="800" fill="#4ade80">Contribution Activity</text>
-  <text x="38" y
+  <text x="38" y="74" class="mono" font-size="11.5" fill="#689f73">{label}</text>
+
+  <g class="mono" font-size="10.5" fill="#689f73">
+    <text x="692" y="53" text-anchor="end">Less</text>
+    <rect x="700" y="44" width="10" height="10" rx="2" fill="#102113" />
+    <rect x="714" y="44" width="10" height="10" rx="2" fill="#184720" />
+    <rect x="728" y="44" width="10" height="10" rx="2" fill="#237532" />
+    <rect x="742" y="44" width="10" height="10" rx="2" fill="#32b34a" />
+    <rect x="756" y="44" width="10" height="10" rx="2" fill="#52e57b" />
+    <text x="774" y="53">More</text>
+  </g>
+
+  <g transform="translate(38, 92)">
+    {''.join(cells)}
+  </g>
+</svg>
+"""
+
+
+def main():
+    os.makedirs(ASSETS_DIR, exist_ok=True)
+    user = fetch_github_data()
+
+    avatar_data_uri = fetch_avatar_base64(user["avatarUrl"])
+    bio = (user.get("bio") or "").strip() or "Building with code on GitHub."
+
+    repos_data = user["repositories"]
+    repo_nodes = repos_data["nodes"]
+    calendar = user["contributionsCollection"]["contributionCalendar"]
+
+    active_days = sum(
+        1
+        for week in calendar["weeks"]
+        for day in week["contributionDays"]
+        if day["contributionCount"] > 0
+    )
+
+    stats = {
+        "repos": repos_data["totalCount"],
+        "contributions": calendar["totalContributions"],
+        "stars": sum(r["stargazerCount"] for r in repo_nodes),
+        "followers": user["followers"]["totalCount"],
+        "active_days": active_days,
+    }
+
+    outputs = {
+        "header.svg": generate_header_svg(avatar_data_uri, bio),
+        "terminal.svg": generate_terminal_svg(stats),
+        "projects.svg": generate_projects_svg(repo_nodes, repos_data["totalCount"]),
+        "stack.svg": generate_stack_svg(repo_nodes),
+        "activity.svg": generate_activity_svg(calendar),
+    }
+
+    for filename, content in outputs.items():
+        path = os.path.join(ASSETS_DIR, filename)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(content)
+        print(f"Aggiornato: {path}")
+
+
+if __name__ == "__main__":
+    main()
