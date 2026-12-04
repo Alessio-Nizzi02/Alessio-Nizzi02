@@ -1,1 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 215" width="100%">
+  <defs>
+    <radialGradient id="actBg" cx="55%" cy="90%" r="80%">
+      <stop offset="0%" stop-color="#143618" />
+      <stop offset="100%" stop-color="#050a06" />
+    </radialGradient>
+  </defs>
 
+  <style>
+    .mono { font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', Consolas, monospace; }
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  </style>
+
+  
+  <rect x="4" y="4" width="832" height="207" rx="16" fill="url(#actBg)" stroke="#1e5225" stroke-width="1.5" />
+  <rect x="18" y="18" width="804" height="179" rx="12" fill="#050c06" fill-opacity="0.65" stroke="#163b1b" stroke-width="1" />
+
+  
+  <text x="38" y="54" class="sans" font-size="24" font-weight="800" fill="#4ade80">Contribution Activity</text>
+  <text x="38" y="74" class="mono" font-size="11.5" fill="#689f73">42 contributions in the last year</text>
+
+  
+  <g class="mono" font-size="10.5" fill="#689f73">
+    <text x="692" y="53" text-anchor="end">Less</text>
+    <rect x="700" y="44" width="10" height="10" rx="2" fill="#102113" />
+    <rect x="714" y="44" width="10" height="10" rx="2" fill="#184720" />
+    <rect x="728" y="44" width="10" height="10" rx="2" fill="#237532" />
+    <rect x="742" y="44" width="10" height="10" rx="2" fill="#32b34a" />
+    <rect x="756" y="44" width="10" height="10" rx="2" fill="#52e57b" />
+    <text x="774" y="53">More</text>
+  </g>
+
+  
+  <g transform="translate(38, 92)">
+    
+    <defs>
+      <pattern id="gridPattern" width="14.7" height="13" patternUnits="userSpaceOnUse">
+        <rect x="0" y="0" width="10.5" height="10.5" rx="2" fill="#102113" />
+      </pattern>
+    </defs>
+    <rect x="0" y="0" width="760" height="90" fill="url(#gridPattern)" />
+
+    
+    <rect x="661.5" y="13" width="10.5" height="10.5" rx="2" fill="#184720" />
+    <rect x="661.5" y="26" width="10.5" height="10.5" rx="2" fill="#237532" />
+    <rect x="676.2" y="39" width="10.5" height="10.5" rx="2" fill="#184720" />
+    <rect x="690.9" y="13" width="10.5" height="10.5" rx="2" fill="#237532" />
+    <rect x="690.9" y="52" width="10.5" height="10.5" rx="2" fill="#32b34a" />
+    <rect x="705.6" y="26" width="10.5" height="10.5" rx="2" fill="#32b34a" />
+    <rect x="705.6" y="39" width="10.5" height="10.5" rx="2" fill="#52e57b" />
+    <rect x="720.3" y="0" width="10.5" height="10.5" rx="2" fill="#237532" />
+    <rect x="720.3" y="52" width="10.5" height="10.5" rx="2" fill="#32b34a" />
+    <rect x="735.0" y="26" width="10.5" height="10.5" rx="2" fill="#237532" />
+    <rect x="735.0" y="65" width="10.5" height="10.5" rx="2" fill="#52e57b" />
+    <rect x="749.7" y="52" width="10.5" height="10.5" rx="2" fill="#32b34a" />
+    <rect x="749.7" y="65" width="10.5" height="10.5" rx="2" fill="#52e57b" />
+  </g>
+</svg>
