@@ -1,11 +1,11 @@
 <div align="center">
-  <img src="./header.svg" width="100%" alt="Profile Header" />
+  <img src="./assets/header.svg" width="100%" alt="Profile Header" />
   <br />
-  <img src="./terminal.svg" width="100%" alt="System Info Terminal" />
+  <img src="./assets/terminal.svg" width="100%" alt="System Info Terminal" />
   <br />
-  <img src="./projects.svg" width="100%" alt="Projects List" />
+  <img src="./assets/projects.svg" width="100%" alt="Projects List" />
   <br />
-  <img src="./stack.svg" width="100%" alt="Language Stack" />
+  <img src="./assets/stack.svg" width="100%" alt="Language Stack" />
   <br />
-  <img src="./activity.svg" width="100%" alt="Contribution Activity" />
+  <img src="./assets/activity.svg" width="100%" alt="Contribution Activity" />
 </div>
