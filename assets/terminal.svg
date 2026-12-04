@@ -16,6 +16,9 @@
         <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
+    <clipPath id="matrixClip">
+      <rect x="24" y="80" width="310" height="256" rx="6" />
+    </clipPath>
   </defs>
 
   <style>
@@ -28,8 +31,18 @@
       0%, 100% { opacity: 1; }
       50% { opacity: 0.3; }
     }
+    @keyframes rainSlow {
+      0% { transform: translateY(-40px); }
+      100% { transform: translateY(40px); }
+    }
+    @keyframes rainFast {
+      0% { transform: translateY(-65px); }
+      100% { transform: translateY(65px); }
+    }
     .scanline { animation: scan 4.5s ease-in-out infinite; }
     .live-dot { animation: pulseDot 1.6s ease-in-out infinite; }
+    .m-slow { animation: rainSlow 5s linear infinite alternate; }
+    .m-fast { animation: rainFast 3.5s linear infinite alternate; }
   </style>
 
   <rect x="4" y="4" width="832" height="377" rx="14" fill="url(#termBg)" stroke="#1e5225" stroke-width="1.5" />
@@ -42,27 +55,48 @@
   <text x="812" y="26" class="mono" font-size="11" fill="#4ade80" text-anchor="end">LIVE</text>
   <line x1="4" y1="38" x2="836" y2="38" stroke="#163b1b" stroke-width="1" />
 
+  <!-- Pannello sinistro: AVATAR.MAP (Pioggia Binary) -->
   <rect x="18" y="50" width="322" height="317" rx="10" fill="#040805" stroke="#163b1b" stroke-width="1" />
   <text x="32" y="70" class="mono" font-size="10" fill="#4b7a54" letter-spacing="1">AVATAR.MAP</text>
+  <text x="326" y="70" class="mono" font-size="9.5" fill="#4ade80" text-anchor="end">STREAM // 01</text>
 
-  <g class="mono" font-size="12.5" font-weight="700" fill="#4ade80" text-anchor="middle" letter-spacing="1.5">
-    <text x="179" y="106">#####   #####   #####</text>
-    <text x="179" y="121">#####   #####   #####</text>
-    <text x="179" y="136">#####   #####   #####</text>
-    <text x="179" y="151">#########   #########</text>
-    <text x="179" y="166">#########   #########</text>
-    <text x="179" y="181">#####################</text>
-    <text x="179" y="196">#####################</text>
-    <text x="179" y="211">#####################</text>
-    <text x="179" y="226">    #############    </text>
-    <text x="179" y="241">       #######       </text>
-    <text x="179" y="256">       #######       </text>
-    <text x="179" y="271">       #######       </text>
-    <text x="179" y="294">  #####       #####  </text>
-    <text x="179" y="309">  #####       #####  </text>
-    <text x="179" y="324">  #####       #####  </text>
+  <g clip-path="url(#matrixClip)" class="mono" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing="3" xml:space="preserve">
+    <!-- Sfondo binario scuro -->
+    <g fill="#163b1b" class="m-slow">
+      <text x="179" y="102">0 1 1 0 1 0 0 1 1 0 1 0 1 1 0</text>
+      <text x="179" y="122">1 0 0 1 0 1 1 0 0 1 0 1 0 0 1</text>
+      <text x="179" y="142">0 1 0 1 1 0 1 0 1 1 0 0 1 1 0</text>
+      <text x="179" y="162">1 1 0 0 1 0 0 1 0 1 1 0 1 0 1</text>
+      <text x="179" y="182">0 0 1 1 0 1 1 0 1 0 0 1 0 1 0</text>
+      <text x="179" y="202">1 0 1 0 1 1 0 1 0 0 1 1 0 1 1</text>
+      <text x="179" y="222">0 1 1 0 0 1 0 1 1 1 0 0 1 0 0</text>
+      <text x="179" y="242">1 0 0 1 1 0 1 0 0 1 1 0 1 1 0</text>
+      <text x="179" y="262">0 1 0 1 0 1 1 0 1 0 0 1 0 0 1</text>
+      <text x="179" y="282">1 1 0 0 1 0 0 1 1 0 1 0 1 1 0</text>
+      <text x="179" y="302">0 0 1 1 0 1 1 0 0 1 0 1 1 0 1</text>
+      <text x="179" y="322">1 0 1 0 1 0 0 1 1 0 1 1 0 0 1</text>
+    </g>
+
+    <!-- Flussi attivi luminosi -->
+    <g fill="#4ade80" class="m-fast">
+      <text x="179" y="112">  1     0       1     0      </text>
+      <text x="179" y="132">  0     1       0     1   1  </text>
+      <text x="179" y="152">  1     1   0   1     0   0  </text>
+      <text x="179" y="172">      0   1   1     1   1  </text>
+      <text x="179" y="192" fill="#86efac">      1   0   0         0  </text>
+      <text x="179" y="212">  0       1       1   0      </text>
+      <text x="179" y="232">  1   1   0       0   1      </text>
+      <text x="179" y="252" fill="#86efac">  0   0           1   1   1  </text>
+      <text x="179" y="272">      1   0   1       0   0  </text>
+      <text x="179" y="292">      0   1   0   1       1  </text>
+      <text x="179" y="312" fill="#86efac">  1       0   1   0          </text>
+    </g>
   </g>
 
+  <text x="32" y="354" class="mono" font-size="9.5" fill="#2e7d38">0xFF // BIN</text>
+  <text x="326" y="354" class="mono" font-size="9.5" fill="#4ade80" text-anchor="end">SYNC OK</text>
+
+  <!-- Pannello destro: SYSTEM.INFO -->
   <rect x="352" y="50" width="470" height="317" rx="10" fill="#040805" stroke="#163b1b" stroke-width="1" />
   <text x="368" y="70" class="mono" font-size="10" fill="#4b7a54" letter-spacing="1">SYSTEM.INFO</text>
 
@@ -77,11 +111,11 @@
 
     <text x="368" y="146" fill="#689f73">Role</text>
     <line x1="468" y1="142" x2="545" y2="142" stroke="#1b4721" stroke-dasharray="1.5 3.5" />
-    <text x="555" y="146" fill="#7ee898">Student IT</text>
+    <text x="555" y="146" fill="#7ee898">Software developer building in public</text>
 
     <text x="368" y="171" fill="#689f73">Status</text>
     <line x1="468" y1="167" x2="545" y2="167" stroke="#1b4721" stroke-dasharray="1.5 3.5" />
-    <text x="555" y="171" fill="#7ee898">Learning IT</text>
+    <text x="555" y="171" fill="#7ee898">Building | Learning | Shipping</text>
 
     <text x="368" y="196" fill="#689f73">Languages</text>
     <line x1="468" y1="192" x2="545" y2="192" stroke="#1b4721" stroke-dasharray="1.5 3.5" />
@@ -93,7 +127,7 @@
 
     <text x="368" y="246" fill="#689f73">Contributions</text>
     <line x1="468" y1="242" x2="545" y2="242" stroke="#1b4721" stroke-dasharray="1.5 3.5" />
-    <text x="555" y="246" fill="#7ee898">47</text>
+    <text x="555" y="246" fill="#7ee898">48</text>
 
     <text x="368" y="271" fill="#689f73">Stars</text>
     <line x1="468" y1="267" x2="545" y2="267" stroke="#1b4721" stroke-dasharray="1.5 3.5" />
