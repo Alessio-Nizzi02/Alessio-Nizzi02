@@ -44,28 +44,24 @@
 
   <rect x="18" y="50" width="322" height="317" rx="10" fill="#040805" stroke="#163b1b" stroke-width="1" />
   <text x="32" y="70" class="mono" font-size="10" fill="#4b7a54" letter-spacing="1">AVATAR.MAP</text>
-  <text x="326" y="70" class="mono" font-size="9.5" fill="#2e7d38" text-anchor="end">30x15 // SYNC</text>
 
-  <g class="mono" font-size="10.5" font-weight="700" fill="#4ade80" text-anchor="middle" letter-spacing="1.2" xml:space="preserve">
-    <text x="179" y="96.0">     #####   #####   #####    </text>
-    <text x="179" y="112.4">     #####   #####   #####    </text>
-    <text x="179" y="128.9">     #####   #####   #####    </text>
-    <text x="179" y="145.3">     #########   #########    </text>
-    <text x="179" y="161.7">     #########   #########    </text>
-    <text x="179" y="178.1">     #####################    </text>
-    <text x="179" y="194.6">     #####################    </text>
-    <text x="179" y="211.0">     #####################    </text>
-    <text x="179" y="227.4">         #############        </text>
-    <text x="179" y="243.9">            #######           </text>
-    <text x="179" y="260.3">            #######           </text>
-    <text x="179" y="276.7">            #######           </text>
-    <text x="179" y="293.1">       #####       #####      </text>
-    <text x="179" y="309.6">       #####       #####      </text>
-    <text x="179" y="326.0">       #####       #####      </text>
+  <g class="mono" font-size="12.5" font-weight="700" fill="#4ade80" text-anchor="middle" letter-spacing="1.5">
+    <text x="179" y="106">#####   #####   #####</text>
+    <text x="179" y="121">#####   #####   #####</text>
+    <text x="179" y="136">#####   #####   #####</text>
+    <text x="179" y="151">#########   #########</text>
+    <text x="179" y="166">#########   #########</text>
+    <text x="179" y="181">#####################</text>
+    <text x="179" y="196">#####################</text>
+    <text x="179" y="211">#####################</text>
+    <text x="179" y="226">    #############    </text>
+    <text x="179" y="241">       #######       </text>
+    <text x="179" y="256">       #######       </text>
+    <text x="179" y="271">       #######       </text>
+    <text x="179" y="294">  #####       #####  </text>
+    <text x="179" y="309">  #####       #####  </text>
+    <text x="179" y="324">  #####       #####  </text>
   </g>
-
-  <text x="32" y="354" class="mono" font-size="9.5" fill="#2e7d38">HEX: 0xAL02</text>
-  <text x="326" y="354" class="mono" font-size="9.5" fill="#4ade80" text-anchor="end">MATCH 99.8%</text>
 
   <rect x="352" y="50" width="470" height="317" rx="10" fill="#040805" stroke="#163b1b" stroke-width="1" />
   <text x="368" y="70" class="mono" font-size="10" fill="#4b7a54" letter-spacing="1">SYSTEM.INFO</text>
@@ -97,7 +93,7 @@
 
     <text x="368" y="246" fill="#689f73">Contributions</text>
     <line x1="468" y1="242" x2="545" y2="242" stroke="#1b4721" stroke-dasharray="1.5 3.5" />
-    <text x="555" y="246" fill="#7ee898">44</text>
+    <text x="555" y="246" fill="#7ee898">45</text>
 
     <text x="368" y="271" fill="#689f73">Stars</text>
     <line x1="468" y1="267" x2="545" y2="267" stroke="#1b4721" stroke-dasharray="1.5 3.5" />
