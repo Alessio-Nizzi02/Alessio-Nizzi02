@@ -1,5 +1,5 @@
-import html
 import base64
+import html
 import json
 import os
 import urllib.request
@@ -12,7 +12,8 @@ ASSETS_DIR = "assets"
 GRAPHQL_QUERY = """
 query($login: String!) {
   user(login: $login) {
-    avatarUrl(size: 200) 
+    avatarUrl(size: 200)
+    bio
     followers {
       totalCount
     }
@@ -58,7 +59,7 @@ query($login: String!) {
 """
 
 
-def fetch_github_data():
+def fetch_github_data() -> dict:
     if not TOKEN:
         raise RuntimeError("GITHUB_TOKEN non impostato.")
 
@@ -87,6 +88,18 @@ def fetch_github_data():
     return result["data"]["user"]
 
 
+def fetch_avatar_base64(avatar_url: str) -> str:
+    req = urllib.request.Request(
+        avatar_url,
+        headers={"User-Agent": "profile-svg-updater"},
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        raw_type = resp.headers.get("Content-Type", "image/png").split(";")[0].strip()
+        content_type = raw_type if raw_type.startswith("image/") else "image/png"
+        encoded = base64.b64encode(resp.read()).decode("ascii")
+    return f"data:{content_type};base64,{encoded}"
+
+
 def format_relative_date(iso_str: str) -> str:
     updated = datetime.fromisoformat(iso_str.replace("Z", "+00:00"))
     days = (datetime.now(timezone.utc) - updated).days
@@ -104,6 +117,86 @@ def truncate(text: str, max_len: int = 48) -> str:
     if len(text) <= max_len:
         return text
     return text[: max_len - 3].rstrip() + "..."
+
+
+def generate_header_svg(avatar_data_uri: str, bio: str) -> str:
+    safe_bio = html.escape(truncate(bio, 62))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 205" width="100%">
+  <defs>
+    <radialGradient id="bgGlow" cx="22%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#113316" />
+      <stop offset="55%" stop-color="#08140a" />
+      <stop offset="100%" stop-color="#050a06" />
+    </radialGradient>
+    <linearGradient id="borderGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2e7d38" />
+      <stop offset="50%" stop-color="#173d1c" />
+      <stop offset="100%" stop-color="#25632d" />
+    </linearGradient>
+    <filter id="neon" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <clipPath id="avatarClip">
+      <circle cx="102" cy="90" r="42" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono {{ font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', Consolas, monospace; }}
+    .sans {{ font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }}
+    @keyframes pulseRadar {{
+      0%, 100% {{ opacity: 0.25; transform: scale(0.96); }}
+      50% {{ opacity: 0.7; transform: scale(1.04); }}
+    }}
+    .radar {{ transform-origin: 685px 102px; animation: pulseRadar 4s ease-in-out infinite; }}
+  </style>
+
+  <!-- Card principale -->
+  <rect x="4" y="4" width="832" height="197" rx="16" fill="url(#bgGlow)" stroke="url(#borderGlow)" stroke-width="1.5" />
+
+  <!-- Radar decorativo a destra -->
+  <g class="radar">
+    <circle cx="685" cy="102" r="54" fill="none" stroke="#1b4721" stroke-width="1" />
+    <circle cx="685" cy="102" r="30" fill="none" stroke="#1b4721" stroke-width="1" stroke-dasharray="3 3" />
+    <circle cx="685" cy="102" r="3" fill="#4ade80" filter="url(#neon)" />
+  </g>
+
+  <!-- Avatar GitHub -->
+  <circle cx="102" cy="90" r="45" fill="none" stroke="#4ade80" stroke-width="2" filter="url(#neon)" />
+  <g clip-path="url(#avatarClip)">
+    <circle cx="102" cy="90" r="42" fill="#0b1f0e" />
+    <image
+      href="{avatar_data_uri}"
+      x="60"
+      y="48"
+      width="84"
+      height="84"
+      preserveAspectRatio="xMidYMid slice"
+    />
+  </g>
+
+  <!-- Testi profilo -->
+  <text x="168" y="66" class="mono" font-size="13" fill="#689f73">@{html.escape(USERNAME)}</text>
+  <text x="168" y="104" class="sans" font-size="35" font-weight="800" fill="#4ade80" filter="url(#neon)">{html.escape(USERNAME)}</text>
+  <text x="168" y="130" class="mono" font-size="13" fill="#86b890">{safe_bio}</text>
+
+  <!-- Pill Badge -->
+  <g class="mono" font-size="11.5" fill="#7ec98e" text-anchor="middle">
+    <rect x="58" y="152" width="108" height="26" rx="13" fill="#0b1f0e" stroke="#225729" stroke-width="1" />
+    <text x="112" y="169">Open Source</text>
+
+    <rect x="176" y="152" width="92" height="26" rx="13" fill="#0b1f0e" stroke="#225729" stroke-width="1" />
+    <text x="222" y="169">Projects</text>
+
+    <rect x="278" y="152" width="92" height="26" rx="13" fill="#0b1f0e" stroke="#225729" stroke-width="1" />
+    <text x="324" y="169">Systems</text>
+  </g>
+</svg>
+"""
 
 
 def generate_terminal_svg(stats: dict) -> str:
@@ -227,12 +320,7 @@ def generate_terminal_svg(stats: dict) -> str:
   </g>
 </svg>
 """
-def fetch_avatar_base64(avatar_url: str) -> str:
-    req = urllib.request.Request(avatar_url, headers={"User-Agent": "profile-svg-updater"})
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        content_type = resp.headers.get("Content-Type", "image/png")
-        encoded = base64.b64encode(resp.read()).decode("ascii")
-    return f"data:{content_type};base64,{encoded}"
+
 
 def generate_projects_svg(repos: list, total_repos: int) -> str:
     non_profile = [r for r in repos if r["name"].lower() != USERNAME.lower()]
@@ -396,61 +484,4 @@ def generate_activity_svg(calendar: dict) -> str:
   <rect x="18" y="18" width="804" height="179" rx="12" fill="#050c06" fill-opacity="0.65" stroke="#163b1b" stroke-width="1" />
 
   <text x="38" y="54" class="sans" font-size="24" font-weight="800" fill="#4ade80">Contribution Activity</text>
-  <text x="38" y="74" class="mono" font-size="11.5" fill="#689f73">{label}</text>
-
-  <g class="mono" font-size="10.5" fill="#689f73">
-    <text x="692" y="53" text-anchor="end">Less</text>
-    <rect x="700" y="44" width="10" height="10" rx="2" fill="#102113" />
-    <rect x="714" y="44" width="10" height="10" rx="2" fill="#184720" />
-    <rect x="728" y="44" width="10" height="10" rx="2" fill="#237532" />
-    <rect x="742" y="44" width="10" height="10" rx="2" fill="#32b34a" />
-    <rect x="756" y="44" width="10" height="10" rx="2" fill="#52e57b" />
-    <text x="774" y="53">More</text>
-  </g>
-
-  <g transform="translate(38, 92)">
-    {''.join(cells)}
-  </g>
-</svg>
-"""
-
-
-def main():
-    os.makedirs(ASSETS_DIR, exist_ok=True)
-    user = fetch_github_data()
-
-    repos_data = user["repositories"]
-    repo_nodes = repos_data["nodes"]
-    calendar = user["contributionsCollection"]["contributionCalendar"]
-
-    active_days = sum(
-        1
-        for week in calendar["weeks"]
-        for day in week["contributionDays"]
-        if day["contributionCount"] > 0
-    )
-
-    stats = {
-        "repos": repos_data["totalCount"],
-        "contributions": calendar["totalContributions"],
-        "stars": sum(r["stargazerCount"] for r in repo_nodes),
-        "followers": user["followers"]["totalCount"],
-        "active_days": active_days,
-    }
-
-    outputs = {
-        "terminal.svg": generate_terminal_svg(stats),
-        "projects.svg": generate_projects_svg(repo_nodes, repos_data["totalCount"]),
-        "stack.svg": generate_stack_svg(repo_nodes),
-        "activity.svg": generate_activity_svg(calendar),
-    }
-
-    for filename, content in outputs.items():
-        path = os.path.join(ASSETS_DIR, filename)
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(content)
-        print(f"Aggiornato: {path}")
-
-
-if __name__ == "__main__":
-    main()
+  <text x="38" y
