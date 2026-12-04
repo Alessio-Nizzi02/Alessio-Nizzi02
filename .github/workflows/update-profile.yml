@@ -20,9 +20,6 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Install dependencies
-        run: pip install pillow
-
       - name: Generate updated SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
