@@ -9,6 +9,12 @@
       <stop offset="50%" stop-color="#6ee7b7" stop-opacity="0.28" />
       <stop offset="100%" stop-color="#4ade80" stop-opacity="0" />
     </linearGradient>
+    <linearGradient id="streakGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4ade80" stop-opacity="0.05" />
+      <stop offset="65%" stop-color="#4ade80" stop-opacity="0.55" />
+      <stop offset="92%" stop-color="#4ade80" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#dcfce7" stop-opacity="1" />
+    </linearGradient>
     <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="2.5" result="blur" />
       <feMerge>
@@ -31,18 +37,22 @@
       0%, 100% { opacity: 1; }
       50% { opacity: 0.3; }
     }
-    @keyframes rainSlow {
-      0% { transform: translateY(-40px); }
-      100% { transform: translateY(40px); }
-    }
-    @keyframes rainFast {
-      0% { transform: translateY(-65px); }
-      100% { transform: translateY(65px); }
+    @keyframes matrixFall {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(280px); }
     }
     .scanline { animation: scan 4.5s ease-in-out infinite; }
     .live-dot { animation: pulseDot 1.6s ease-in-out infinite; }
-    .m-slow { animation: rainSlow 5s linear infinite alternate; }
-    .m-fast { animation: rainFast 3.5s linear infinite alternate; }
+    .col-fast { animation: matrixFall 3.0s linear infinite; }
+    .col-med { animation: matrixFall 4.1s linear infinite; }
+    .col-slow { animation: matrixFall 5.3s linear infinite; }
+    .col-xslow { animation: matrixFall 6.5s linear infinite; }
+    .d1 { animation-delay: -0.7s; }
+    .d2 { animation-delay: -1.5s; }
+    .d3 { animation-delay: -2.3s; }
+    .d4 { animation-delay: -3.1s; }
+    .d5 { animation-delay: -3.9s; }
+    .d6 { animation-delay: -4.7s; }
   </style>
 
   <rect x="4" y="4" width="832" height="377" rx="14" fill="url(#termBg)" stroke="#1e5225" stroke-width="1.5" />
@@ -55,41 +65,59 @@
   <text x="812" y="26" class="mono" font-size="11" fill="#4ade80" text-anchor="end">LIVE</text>
   <line x1="4" y1="38" x2="836" y2="38" stroke="#163b1b" stroke-width="1" />
 
-  <!-- Pannello sinistro: AVATAR.MAP (Pioggia Binary) -->
+  <!-- Pannello sinistro: AVATAR.MAP (Pioggia Matrix) -->
   <rect x="18" y="50" width="322" height="317" rx="10" fill="#040805" stroke="#163b1b" stroke-width="1" />
   <text x="32" y="70" class="mono" font-size="10" fill="#4b7a54" letter-spacing="1">AVATAR.MAP</text>
   <text x="326" y="70" class="mono" font-size="9.5" fill="#4ade80" text-anchor="end">STREAM // 01</text>
 
-  <g clip-path="url(#matrixClip)" class="mono" font-size="11.5" font-weight="700" text-anchor="middle" letter-spacing="3" xml:space="preserve">
-    <!-- Sfondo binario scuro -->
-    <g fill="#163b1b" class="m-slow">
-      <text x="179" y="102">0 1 1 0 1 0 0 1 1 0 1 0 1 1 0</text>
-      <text x="179" y="122">1 0 0 1 0 1 1 0 0 1 0 1 0 0 1</text>
-      <text x="179" y="142">0 1 0 1 1 0 1 0 1 1 0 0 1 1 0</text>
-      <text x="179" y="162">1 1 0 0 1 0 0 1 0 1 1 0 1 0 1</text>
-      <text x="179" y="182">0 0 1 1 0 1 1 0 1 0 0 1 0 1 0</text>
-      <text x="179" y="202">1 0 1 0 1 1 0 1 0 0 1 1 0 1 1</text>
-      <text x="179" y="222">0 1 1 0 0 1 0 1 1 1 0 0 1 0 0</text>
-      <text x="179" y="242">1 0 0 1 1 0 1 0 0 1 1 0 1 1 0</text>
-      <text x="179" y="262">0 1 0 1 0 1 1 0 1 0 0 1 0 0 1</text>
-      <text x="179" y="282">1 1 0 0 1 0 0 1 1 0 1 0 1 1 0</text>
-      <text x="179" y="302">0 0 1 1 0 1 1 0 0 1 0 1 1 0 1</text>
-      <text x="179" y="322">1 0 1 0 1 0 0 1 1 0 1 1 0 0 1</text>
+  <g clip-path="url(#matrixClip)" class="mono" font-size="13" font-weight="700" fill="url(#streakGrad)" text-anchor="middle">
+    <g class="col-med d2">
+      <text x="44" y="95">1<tspan x="44" dy="18">0</tspan><tspan x="44" dy="18">1</tspan><tspan x="44" dy="18">1</tspan><tspan x="44" dy="18">0</tspan><tspan x="44" dy="18">0</tspan><tspan x="44" dy="18">1</tspan><tspan x="44" dy="18">0</tspan><tspan x="44" dy="18">1</tspan><tspan x="44" dy="18">1</tspan><tspan x="44" dy="18">0</tspan><tspan x="44" dy="18">1</tspan></text>
+      <text x="44" y="-185">1<tspan x="44" dy="18">0</tspan><tspan x="44" dy="18">1</tspan><tspan x="44" dy="18">1</tspan><tspan x="44" dy="18">0</tspan><tspan x="44" dy="18">0</tspan><tspan x="44" dy="18">1</tspan><tspan x="44" dy="18">0</tspan><tspan x="44" dy="18">1</tspan><tspan x="44" dy="18">1</tspan><tspan x="44" dy="18">0</tspan><tspan x="44" dy="18">1</tspan></text>
     </g>
-
-    <!-- Flussi attivi luminosi -->
-    <g fill="#4ade80" class="m-fast">
-      <text x="179" y="112">  1     0       1     0      </text>
-      <text x="179" y="132">  0     1       0     1   1  </text>
-      <text x="179" y="152">  1     1   0   1     0   0  </text>
-      <text x="179" y="172">      0   1   1     1   1  </text>
-      <text x="179" y="192" fill="#86efac">      1   0   0         0  </text>
-      <text x="179" y="212">  0       1       1   0      </text>
-      <text x="179" y="232">  1   1   0       0   1      </text>
-      <text x="179" y="252" fill="#86efac">  0   0           1   1   1  </text>
-      <text x="179" y="272">      1   0   1       0   0  </text>
-      <text x="179" y="292">      0   1   0   1       1  </text>
-      <text x="179" y="312" fill="#86efac">  1       0   1   0          </text>
+    <g class="col-fast d4">
+      <text x="68" y="95">0<tspan x="68" dy="18">1</tspan><tspan x="68" dy="18">0</tspan><tspan x="68" dy="18">0</tspan><tspan x="68" dy="18">1</tspan><tspan x="68" dy="18">1</tspan><tspan x="68" dy="18">0</tspan><tspan x="68" dy="18">1</tspan><tspan x="68" dy="18">0</tspan><tspan x="68" dy="18">1</tspan><tspan x="68" dy="18">1</tspan><tspan x="68" dy="18">0</tspan></text>
+      <text x="68" y="-185">0<tspan x="68" dy="18">1</tspan><tspan x="68" dy="18">0</tspan><tspan x="68" dy="18">0</tspan><tspan x="68" dy="18">1</tspan><tspan x="68" dy="18">1</tspan><tspan x="68" dy="18">0</tspan><tspan x="68" dy="18">1</tspan><tspan x="68" dy="18">0</tspan><tspan x="68" dy="18">1</tspan><tspan x="68" dy="18">1</tspan><tspan x="68" dy="18">0</tspan></text>
+    </g>
+    <g class="col-slow d1">
+      <text x="93" y="95">1<tspan x="93" dy="18">1</tspan><tspan x="93" dy="18">0</tspan><tspan x="93" dy="18">1</tspan><tspan x="93" dy="18">0</tspan><tspan x="93" dy="18">1</tspan><tspan x="93" dy="18">1</tspan><tspan x="93" dy="18">0</tspan><tspan x="93" dy="18">0</tspan><tspan x="93" dy="18">1</tspan><tspan x="93" dy="18">0</tspan><tspan x="93" dy="18">1</tspan></text>
+      <text x="93" y="-185">1<tspan x="93" dy="18">1</tspan><tspan x="93" dy="18">0</tspan><tspan x="93" dy="18">1</tspan><tspan x="93" dy="18">0</tspan><tspan x="93" dy="18">1</tspan><tspan x="93" dy="18">1</tspan><tspan x="93" dy="18">0</tspan><tspan x="93" dy="18">0</tspan><tspan x="93" dy="18">1</tspan><tspan x="93" dy="18">0</tspan><tspan x="93" dy="18">1</tspan></text>
+    </g>
+    <g class="col-xslow d5">
+      <text x="117" y="95">0<tspan x="117" dy="18">0</tspan><tspan x="117" dy="18">1</tspan><tspan x="117" dy="18">0</tspan><tspan x="117" dy="18">1</tspan><tspan x="117" dy="18">1</tspan><tspan x="117" dy="18">0</tspan><tspan x="117" dy="18">1</tspan><tspan x="117" dy="18">1</tspan><tspan x="117" dy="18">0</tspan><tspan x="117" dy="18">1</tspan><tspan x="117" dy="18">0</tspan></text>
+      <text x="117" y="-185">0<tspan x="117" dy="18">0</tspan><tspan x="117" dy="18">1</tspan><tspan x="117" dy="18">0</tspan><tspan x="117" dy="18">1</tspan><tspan x="117" dy="18">1</tspan><tspan x="117" dy="18">0</tspan><tspan x="117" dy="18">1</tspan><tspan x="117" dy="18">1</tspan><tspan x="117" dy="18">0</tspan><tspan x="117" dy="18">1</tspan><tspan x="117" dy="18">0</tspan></text>
+    </g>
+    <g class="col-fast d3">
+      <text x="142" y="95">1<tspan x="142" dy="18">0</tspan><tspan x="142" dy="18">0</tspan><tspan x="142" dy="18">1</tspan><tspan x="142" dy="18">1</tspan><tspan x="142" dy="18">0</tspan><tspan x="142" dy="18">1</tspan><tspan x="142" dy="18">0</tspan><tspan x="142" dy="18">1</tspan><tspan x="142" dy="18">1</tspan><tspan x="142" dy="18">0</tspan><tspan x="142" dy="18">0</tspan></text>
+      <text x="142" y="-185">1<tspan x="142" dy="18">0</tspan><tspan x="142" dy="18">0</tspan><tspan x="142" dy="18">1</tspan><tspan x="142" dy="18">1</tspan><tspan x="142" dy="18">0</tspan><tspan x="142" dy="18">1</tspan><tspan x="142" dy="18">0</tspan><tspan x="142" dy="18">1</tspan><tspan x="142" dy="18">1</tspan><tspan x="142" dy="18">0</tspan><tspan x="142" dy="18">0</tspan></text>
+    </g>
+    <g class="col-med d6">
+      <text x="166" y="95">0<tspan x="166" dy="18">1</tspan><tspan x="166" dy="18">1</tspan><tspan x="166" dy="18">0</tspan><tspan x="166" dy="18">0</tspan><tspan x="166" dy="18">1</tspan><tspan x="166" dy="18">0</tspan><tspan x="166" dy="18">1</tspan><tspan x="166" dy="18">0</tspan><tspan x="166" dy="18">0</tspan><tspan x="166" dy="18">1</tspan><tspan x="166" dy="18">1</tspan></text>
+      <text x="166" y="-185">0<tspan x="166" dy="18">1</tspan><tspan x="166" dy="18">1</tspan><tspan x="166" dy="18">0</tspan><tspan x="166" dy="18">0</tspan><tspan x="166" dy="18">1</tspan><tspan x="166" dy="18">0</tspan><tspan x="166" dy="18">1</tspan><tspan x="166" dy="18">0</tspan><tspan x="166" dy="18">0</tspan><tspan x="166" dy="18">1</tspan><tspan x="166" dy="18">1</tspan></text>
+    </g>
+    <g class="col-xslow d2">
+      <text x="191" y="95">1<tspan x="191" dy="18">1</tspan><tspan x="191" dy="18">0</tspan><tspan x="191" dy="18">0</tspan><tspan x="191" dy="18">1</tspan><tspan x="191" dy="18">0</tspan><tspan x="191" dy="18">1</tspan><tspan x="191" dy="18">1</tspan><tspan x="191" dy="18">0</tspan><tspan x="191" dy="18">1</tspan><tspan x="191" dy="18">0</tspan><tspan x="191" dy="18">1</tspan></text>
+      <text x="191" y="-185">1<tspan x="191" dy="18">1</tspan><tspan x="191" dy="18">0</tspan><tspan x="191" dy="18">0</tspan><tspan x="191" dy="18">1</tspan><tspan x="191" dy="18">0</tspan><tspan x="191" dy="18">1</tspan><tspan x="191" dy="18">1</tspan><tspan x="191" dy="18">0</tspan><tspan x="191" dy="18">1</tspan><tspan x="191" dy="18">0</tspan><tspan x="191" dy="18">1</tspan></text>
+    </g>
+    <g class="col-fast d1">
+      <text x="215" y="95">0<tspan x="215" dy="18">1</tspan><tspan x="215" dy="18">0</tspan><tspan x="215" dy="18">1</tspan><tspan x="215" dy="18">1</tspan><tspan x="215" dy="18">0</tspan><tspan x="215" dy="18">0</tspan><tspan x="215" dy="18">1</tspan><tspan x="215" dy="18">1</tspan><tspan x="215" dy="18">0</tspan><tspan x="215" dy="18">1</tspan><tspan x="215" dy="18">0</tspan></text>
+      <text x="215" y="-185">0<tspan x="215" dy="18">1</tspan><tspan x="215" dy="18">0</tspan><tspan x="215" dy="18">1</tspan><tspan x="215" dy="18">1</tspan><tspan x="215" dy="18">0</tspan><tspan x="215" dy="18">0</tspan><tspan x="215" dy="18">1</tspan><tspan x="215" dy="18">1</tspan><tspan x="215" dy="18">0</tspan><tspan x="215" dy="18">1</tspan><tspan x="215" dy="18">0</tspan></text>
+    </g>
+    <g class="col-slow d5">
+      <text x="240" y="95">1<tspan x="240" dy="18">0</tspan><tspan x="240" dy="18">1</tspan><tspan x="240" dy="18">0</tspan><tspan x="240" dy="18">0</tspan><tspan x="240" dy="18">1</tspan><tspan x="240" dy="18">1</tspan><tspan x="240" dy="18">0</tspan><tspan x="240" dy="18">1</tspan><tspan x="240" dy="18">1</tspan><tspan x="240" dy="18">0</tspan><tspan x="240" dy="18">1</tspan></text>
+      <text x="240" y="-185">1<tspan x="240" dy="18">0</tspan><tspan x="240" dy="18">1</tspan><tspan x="240" dy="18">0</tspan><tspan x="240" dy="18">0</tspan><tspan x="240" dy="18">1</tspan><tspan x="240" dy="18">1</tspan><tspan x="240" dy="18">0</tspan><tspan x="240" dy="18">1</tspan><tspan x="240" dy="18">1</tspan><tspan x="240" dy="18">0</tspan><tspan x="240" dy="18">1</tspan></text>
+    </g>
+    <g class="col-med d4">
+      <text x="264" y="95">0<tspan x="264" dy="18">0</tspan><tspan x="264" dy="18">1</tspan><tspan x="264" dy="18">1</tspan><tspan x="264" dy="18">0</tspan><tspan x="264" dy="18">1</tspan><tspan x="264" dy="18">0</tspan><tspan x="264" dy="18">1</tspan><tspan x="264" dy="18">0</tspan><tspan x="264" dy="18">1</tspan><tspan x="264" dy="18">1</tspan><tspan x="264" dy="18">0</tspan></text>
+      <text x="264" y="-185">0<tspan x="264" dy="18">0</tspan><tspan x="264" dy="18">1</tspan><tspan x="264" dy="18">1</tspan><tspan x="264" dy="18">0</tspan><tspan x="264" dy="18">1</tspan><tspan x="264" dy="18">0</tspan><tspan x="264" dy="18">1</tspan><tspan x="264" dy="18">0</tspan><tspan x="264" dy="18">1</tspan><tspan x="264" dy="18">1</tspan><tspan x="264" dy="18">0</tspan></text>
+    </g>
+    <g class="col-fast d6">
+      <text x="289" y="95">1<tspan x="289" dy="18">1</tspan><tspan x="289" dy="18">0</tspan><tspan x="289" dy="18">1</tspan><tspan x="289" dy="18">1</tspan><tspan x="289" dy="18">0</tspan><tspan x="289" dy="18">1</tspan><tspan x="289" dy="18">0</tspan><tspan x="289" dy="18">0</tspan><tspan x="289" dy="18">1</tspan><tspan x="289" dy="18">0</tspan><tspan x="289" dy="18">1</tspan></text>
+      <text x="289" y="-185">1<tspan x="289" dy="18">1</tspan><tspan x="289" dy="18">0</tspan><tspan x="289" dy="18">1</tspan><tspan x="289" dy="18">1</tspan><tspan x="289" dy="18">0</tspan><tspan x="289" dy="18">1</tspan><tspan x="289" dy="18">0</tspan><tspan x="289" dy="18">0</tspan><tspan x="289" dy="18">1</tspan><tspan x="289" dy="18">0</tspan><tspan x="289" dy="18">1</tspan></text>
+    </g>
+    <g class="col-slow d3">
+      <text x="313" y="95">0<tspan x="313" dy="18">1</tspan><tspan x="313" dy="18">1</tspan><tspan x="313" dy="18">0</tspan><tspan x="313" dy="18">1</tspan><tspan x="313" dy="18">0</tspan><tspan x="313" dy="18">0</tspan><tspan x="313" dy="18">1</tspan><tspan x="313" dy="18">1</tspan><tspan x="313" dy="18">0</tspan><tspan x="313" dy="18">1</tspan><tspan x="313" dy="18">0</tspan></text>
+      <text x="313" y="-185">0<tspan x="313" dy="18">1</tspan><tspan x="313" dy="18">1</tspan><tspan x="313" dy="18">0</tspan><tspan x="313" dy="18">1</tspan><tspan x="313" dy="18">0</tspan><tspan x="313" dy="18">0</tspan><tspan x="313" dy="18">1</tspan><tspan x="313" dy="18">1</tspan><tspan x="313" dy="18">0</tspan><tspan x="313" dy="18">1</tspan><tspan x="313" dy="18">0</tspan></text>
     </g>
   </g>
 
@@ -127,7 +155,7 @@
 
     <text x="368" y="246" fill="#689f73">Contributions</text>
     <line x1="468" y1="242" x2="545" y2="242" stroke="#1b4721" stroke-dasharray="1.5 3.5" />
-    <text x="555" y="246" fill="#7ee898">48</text>
+    <text x="555" y="246" fill="#7ee898">50</text>
 
     <text x="368" y="271" fill="#689f73">Stars</text>
     <line x1="468" y1="267" x2="545" y2="267" stroke="#1b4721" stroke-dasharray="1.5 3.5" />
