@@ -151,11 +151,11 @@
 
     <text x="368" y="221" fill="#689f73">Repositories</text>
     <line x1="468" y1="217" x2="545" y2="217" stroke="#1b4721" stroke-dasharray="1.5 3.5" />
-    <text x="555" y="221" fill="#7ee898">1</text>
+    <text x="555" y="221" fill="#7ee898">2</text>
 
     <text x="368" y="246" fill="#689f73">Contributions</text>
     <line x1="468" y1="242" x2="545" y2="242" stroke="#1b4721" stroke-dasharray="1.5 3.5" />
-    <text x="555" y="246" fill="#7ee898">50</text>
+    <text x="555" y="246" fill="#7ee898">53</text>
 
     <text x="368" y="271" fill="#689f73">Stars</text>
     <line x1="468" y1="267" x2="545" y2="267" stroke="#1b4721" stroke-dasharray="1.5 3.5" />
